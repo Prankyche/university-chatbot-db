@@ -1,0 +1,103 @@
+{
+  "academicRecords": [
+    {
+      "studentId": "STU001",
+      "courses": [
+        {
+          "courseCode": "CS101",
+          "courseName": "Intro to Programming",
+          "semester": "Fall 2024",
+          "grade": "A",
+          "credits": 3,
+          "instructor": "Dr. Smith"
+        },
+        {
+          "courseCode": "MATH201",
+          "courseName": "Calculus II",
+          "semester": "Fall 2024",
+          "grade": "A-",
+          "credits": 4,
+          "instructor": "Dr. Johnson"
+        },
+        {
+          "courseCode": "ENG105",
+          "courseName": "English Composition",
+          "semester": "Fall 2024",
+          "grade": "B+",
+          "credits": 3,
+          "instructor": "Prof. Williams"
+        }
+      ],
+      "gpa": 3.75,
+      "totalCredits": 10,
+      "academicStanding": "Good Standing",
+      "degreePath": "Bachelor of Computer Science"
+    },
+    {
+      "studentId": "STU002",
+      "courses": [
+        {
+          "courseCode": "CS102",
+          "courseName": "Data Structures",
+          "semester": "Fall 2024",
+          "grade": "B+",
+          "credits": 3,
+          "instructor": "Dr. Brown"
+        },
+        {
+          "courseCode": "MATH202",
+          "courseName": "Linear Algebra",
+          "semester": "Fall 2024",
+          "grade": "B",
+          "credits": 4,
+          "instructor": "Dr. Davis"
+        },
+        {
+          "courseCode": "PHY101",
+          "courseName": "Physics I",
+          "semester": "Fall 2024",
+          "grade": "B-",
+          "credits": 4,
+          "instructor": "Prof. Miller"
+        }
+      ],
+      "gpa": 3.50,
+      "totalCredits": 11,
+      "academicStanding": "Good Standing",
+      "degreePath": "Bachelor of Business Administration"
+    },
+    {
+      "studentId": "STU003",
+      "courses": [
+        {
+          "courseCode": "CS101",
+          "courseName": "Intro to Programming",
+          "semester": "Spring 2023",
+          "grade": "A+",
+          "credits": 3,
+          "instructor": "Dr. Smith"
+        },
+        {
+          "courseCode": "CS102",
+          "courseName": "Data Structures",
+          "semester": "Fall 2023",
+          "grade": "A",
+          "credits": 3,
+          "instructor": "Dr. Brown"
+        },
+        {
+          "courseCode": "MATH301",
+          "courseName": "Advanced Calculus",
+          "semester": "Fall 2024",
+          "grade": "A",
+          "credits": 4,
+          "instructor": "Dr. Garcia"
+        }
+      ],
+      "gpa": 3.90,
+      "totalCredits": 13,
+      "academicStanding": "Excellent Standing",
+      "degreePath": "Bachelor of Computer Science"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "financeRecords": [
+    {
+      "studentId": "STU001",
+      "tuitionPerYear": 12000,
+      "balance": 0,
+      "lastPayment": {
+        "date": "2024-09-15",
+        "amount": 6000,
+        "method": "Credit Card"
+      },
+      "nextDueDate": "2025-01-15",
+      "scholarshipAmount": 5000,
+      "scholarshipType": "Merit",
+      "paymentPlan": "Paid in full",
+      "account": {
+        "status": "Active",
+        "rating": "Excellent",
+        "since": "2023-08-15"
+      }
+    },
+    {
+      "studentId": "STU002",
+      "tuitionPerYear": 12000,
+      "balance": 3500,
+      "lastPayment": {
+        "date": "2024-08-20",
+        "amount": 3000,
+        "method": "Bank Transfer"
+      },
+      "nextDueDate": "2025-01-15",
+      "scholarshipAmount": 2500,
+      "scholarshipType": "Need-based",
+      "paymentPlan": "3 installments",
+      "account": {
+        "status": "Active",
+        "rating": "Good",
+        "since": "2023-09-01"
+      }
+    },
+    {
+      "studentId": "STU003",
+      "tuitionPerYear": 12000,
+      "balance": 1200,
+      "lastPayment": {
+        "date": "2024-10-10",
+        "amount": 5400,
+        "method": "Credit Card"
+      },
+      "nextDueDate": "2025-01-15",
+      "scholarshipAmount": 8000,
+      "scholarshipType": "Merit + International",
+      "paymentPlan": "2 installments",
+      "account": {
+        "status": "Active",
+        "rating": "Excellent",
+        "since": "2022-08-20"
+      }
+    }
+  ]
+}

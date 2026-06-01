@@ -1,0 +1,70 @@
+{
+  "healthServices": {
+    "generalInfo": {
+      "name": "University Health Services",
+      "location": "Student Center, 2nd Floor",
+      "phone": "+1-555-0456",
+      "emergencyPhone": "+1-555-EMERGENCY",
+      "email": "health@university.edu",
+      "website": "https://health.university.edu"
+    },
+    "hours": {
+      "regular": "Mon-Fri 8:00 AM - 5:00 PM",
+      "emergency": "24/7 Emergency service"
+    },
+    "services": [
+      {
+        "serviceId": "HS001",
+        "name": "General Checkup",
+        "description": "Annual physical examination",
+        "cost": "Free for students",
+        "duration": "30 minutes",
+        "availability": "Walk-in or appointment"
+      },
+      {
+        "serviceId": "HS002",
+        "name": "Mental Health Counseling",
+        "description": "Individual and group counseling",
+        "cost": "Free for students",
+        "duration": "50 minutes",
+        "availability": "Appointment required",
+        "counselors": 5
+      },
+      {
+        "serviceId": "HS003",
+        "name": "Vaccination Clinic",
+        "description": "Flu shots and required vaccinations",
+        "cost": "Free for students",
+        "duration": "15 minutes",
+        "availability": "Walk-in"
+      },
+      {
+        "serviceId": "HS004",
+        "name": "Emergency Care",
+        "description": "Urgent medical care",
+        "cost": "Free for students",
+        "duration": "Variable",
+        "availability": "24/7"
+      },
+      {
+        "serviceId": "HS005",
+        "name": "Sexual Health Services",
+        "description": "Contraception and STI testing",
+        "cost": "Free for students",
+        "duration": "30 minutes",
+        "availability": "Appointment required"
+      }
+    ],
+    "appointments": {
+      "averageWaitTime": "3-5 days",
+      "emergencyWaitTime": "Same day",
+      "bookingUrl": "https://health.university.edu/appointments"
+    },
+    "staff": {
+      "doctors": 3,
+      "nurses": 5,
+      "counselors": 5,
+      "administrative": 2
+    }
+  }
+}

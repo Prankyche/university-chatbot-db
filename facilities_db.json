@@ -1,0 +1,92 @@
+{
+  "facilities": [
+    {
+      "facilityId": "LIB001",
+      "name": "Central Library",
+      "type": "Library",
+      "location": "Building A, 1st Floor",
+      "hours": {
+        "weekday": "8:00 AM - 10:00 PM",
+        "weekend": "10:00 AM - 8:00 PM"
+      },
+      "contact": {
+        "phone": "+1-555-0123",
+        "email": "library@university.edu",
+        "website": "https://library.university.edu"
+      },
+      "services": [
+        "Book lending",
+        "Study rooms",
+        "Computer labs",
+        "Research assistance",
+        "WiFi access"
+      ],
+      "resources": {
+        "books": 150000,
+        "journals": 5000,
+        "computerLabs": 5,
+        "studyRooms": 20
+      }
+    },
+    {
+      "facilityId": "SC001",
+      "name": "Student Center",
+      "type": "Student Services",
+      "location": "Building B",
+      "hours": {
+        "weekday": "7:00 AM - 11:00 PM",
+        "weekend": "10:00 AM - 10:00 PM"
+      },
+      "contact": {
+        "phone": "+1-555-0124",
+        "email": "studentcenter@university.edu"
+      },
+      "services": [
+        "Food court",
+        "Study areas",
+        "Event space",
+        "Recreation",
+        "Student organizations"
+      ],
+      "amenities": {
+        "cafes": 3,
+        "studySpaces": 50,
+        "meetingRooms": 10
+      }
+    },
+    {
+      "facilityId": "PARK001",
+      "name": "Parking Services",
+      "type": "Parking",
+      "location": "Multiple locations on campus",
+      "contact": {
+        "phone": "+1-555-0125",
+        "email": "parking@university.edu",
+        "website": "https://parking.university.edu"
+      },
+      "rates": {
+        "general": "$50/semester",
+        "premium": "$100/semester",
+        "motorcycle": "$25/semester"
+      },
+      "lots": [
+        "Lot A - General parking (500 spots)",
+        "Lot B - Premium parking (200 spots)",
+        "Lot C - Accessible parking (50 spots)"
+      ]
+    },
+    {
+      "facilityId": "WIFI001",
+      "name": "Campus WiFi",
+      "type": "Technology",
+      "networkName": "UniversityWiFi",
+      "contact": {
+        "phone": "+1-555-0126",
+        "email": "itsupport@university.edu"
+      },
+      "coverage": "All campus buildings and outdoor areas",
+      "speed": "1 Gbps",
+      "credentials": "Available in student portal"
+    }
+  ]
+}

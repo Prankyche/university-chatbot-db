@@ -1,0 +1,44 @@
+{
+  "scholarships": [
+    {
+      "scholarshipId": "MERIT001",
+      "name": "Excellence Scholarship",
+      "amount": 5000,
+      "requirements": "GPA >= 3.7, Demonstrated leadership",
+      "deadline": "2025-04-30",
+      "awardCount": 50,
+      "description": "For students with outstanding academic performance",
+      "contact": "scholarships@university.edu"
+    },
+    {
+      "scholarshipId": "NEED001",
+      "name": "Need-Based Grant",
+      "amount": 3000,
+      "requirements": "Annual family income < $40,000",
+      "deadline": "2025-03-15",
+      "awardCount": 100,
+      "description": "Financial assistance for students with demonstrated financial need",
+      "contact": "scholarships@university.edu"
+    },
+    {
+      "scholarshipId": "INTL001",
+      "name": "International Student Award",
+      "amount": 8000,
+      "requirements": "International passport, Full-time enrollment",
+      "deadline": "2025-05-31",
+      "awardCount": 30,
+      "description": "Support for international students pursuing higher education",
+      "contact": "scholarships@university.edu"
+    },
+    {
+      "scholarshipId": "STEM001",
+      "name": "STEM Excellence Award",
+      "amount": 6000,
+      "requirements": "STEM major, GPA >= 3.5",
+      "deadline": "2025-04-15",
+      "awardCount": 25,
+      "description": "Encouraging excellence in Science, Technology, Engineering, and Mathematics",
+      "contact": "scholarships@university.edu"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "exams": [
+    {
+      "examId": "EXAM001",
+      "courseCode": "CS101",
+      "courseName": "Intro to Programming",
+      "examType": "Final",
+      "date": "2025-06-15",
+      "time": "09:00 AM",
+      "venue": "Building A, Room 101",
+      "duration": "2 hours",
+      "materials": "No calculators allowed",
+      "seatNumber": "A-101",
+      "instructions": "Bring student ID and two pens"
+    },
+    {
+      "examId": "EXAM002",
+      "courseCode": "MATH202",
+      "courseName": "Linear Algebra",
+      "examType": "Midterm",
+      "date": "2025-05-20",
+      "time": "02:00 PM",
+      "venue": "Building B, Room 205",
+      "duration": "1.5 hours",
+      "materials": "Graphing calculator allowed",
+      "seatNumber": "B-205",
+      "instructions": "Bring student ID and formula sheet"
+    },
+    {
+      "examId": "EXAM003",
+      "courseCode": "MATH301",
+      "courseName": "Advanced Calculus",
+      "examType": "Final",
+      "date": "2025-06-22",
+      "time": "10:00 AM",
+      "venue": "Building C, Room 301",
+      "duration": "2.5 hours",
+      "materials": "Scientific calculator allowed",
+      "seatNumber": "C-301",
+      "instructions": "Bring student ID, calculator, and pen"
+    },
+    {
+      "examId": "EXAM004",
+      "courseCode": "PHY101",
+      "courseName": "Physics I",
+      "examType": "Final",
+      "date": "2025-06-18",
+      "time": "01:00 PM",
+      "venue": "Building D, Lab 501",
+      "duration": "2 hours",
+      "materials": "Periodic table provided",
+      "seatNumber": "D-501",
+      "instructions": "Bring student ID and pencil"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "name": "University_Chatbot_Phase2_Complete",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "chat",
+        "authMethod": "headerAuth"
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [50, 100]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "const studentDatabase = {\"STU001\": {password: \"pass123\", name: \"John Doe\", email: \"john@university.edu\", gpa: 3.75, courses: [\"CS101\", \"MATH201\"], balance: 0, scholarship: 5000}, \"STU002\": {password: \"pass456\", name: \"Sarah Smith\", email: \"sarah@university.edu\", gpa: 3.50, courses: [\"CS102\", \"MATH202\"], balance: 3500, scholarship: 2500}, \"STU003\": {password: \"pass789\", name: \"Ahmed Hassan\", email: \"ahmed@university.edu\", gpa: 3.90, courses: [\"CS101\", \"MATH301\"], balance: 1200, scholarship: 8000}}; const scholarships = [{id: \"MERIT001\", name: \"Excellence Scholarship\", amount: 5000, requirements: \"GPA >= 3.7\", deadline: \"2025-04-30\", awardCount: 50}, {id: \"NEED001\", name: \"Need-Based Grant\", amount: 3000, requirements: \"Income < 40k\", deadline: \"2025-03-15\", awardCount: 100}]; const exams = [{courseCode: \"CS101\", courseName: \"Intro to Programming\", examType: \"Final\", date: \"2025-06-15\", time: \"09:00 AM\", venue: \"Building A, Room 101\", duration: \"2 hours\"}, {courseCode: \"MATH202\", courseName: \"Linear Algebra\", examType: \"Midterm\", date: \"2025-05-20\", time: \"02:00 PM\", venue: \"Building B, Room 205\", duration: \"1.5 hours\"}]; return {studentDatabase: studentDatabase, scholarships: scholarships, exams: exams, message: json.message, studentId: json.studentId, password: json.password, userId: json.userId, channel: json.channel};"
+      },
+      "name": "Load_Student_Database",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [250, 100]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "value1": "{{ $nodeInputData[0].headers.authorization }}",
+              "condition": "exists"
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "name": "Check Auth",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [450, 100]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "statusCode": 401,
+        "responseBody": "{\"error\": \"Unauthorized\"}"
+      },
+      "name": "Auth Failure Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [450, 250]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "const sessionId = json.studentId ? `student_${json.studentId}` : `guest_${Date.now()}`; const message = (json.message || \"\").toLowerCase().trim(); return {sessionId: sessionId, studentId: json.studentId || \"guest\", password: json.password || \"\", message: message, channel: json.channel || \"web\", timestamp: new Date().toISOString(), studentDatabase: json.studentDatabase, scholarships: json.scholarships, exams: json.exams};"
+      },
+      "name": "Session Storage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [650, 100]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "const message = json.message || \"\"; const intentPatterns = {ADMISSIONS: {keywords: [\"admissions\", \"apply\", \"enroll\", \"requirements\", \"programs\"]}, ACADEMIC: {keywords: [\"grade\", \"gpa\", \"course\", \"class\", \"schedule\", \"exam\", \"test\"]}, FINANCE: {keywords: [\"tuition\", \"fee\", \"balance\", \"payment\", \"cost\"]}, CAMPUS: {keywords: [\"campus\", \"facility\", \"building\", \"parking\", \"library\"]}, IT_SUPPORT: {keywords: [\"password\", \"reset\", \"login\", \"vpn\", \"email\", \"technical\"]}, SCHOLARSHIPS: {keywords: [\"scholarship\", \"financial aid\", \"grant\", \"award\", \"funding\"]}, EXAM_SCHEDULE: {keywords: [\"exam\", \"test\", \"schedule\", \"final\", \"midterm\", \"exam date\"]}, LIBRARY: {keywords: [\"library\", \"book\", \"catalogue\", \"study room\", \"borrow\"]}, TRANSCRIPT: {keywords: [\"transcript\", \"certificate\", \"degree\", \"record\"]}, HEALTH_SERVICES: {keywords: [\"health\", \"doctor\", \"counseling\", \"medical\", \"appointment\"]}}; const messageWords = message.split(/\\\\s+/).filter(w => w.length > 0); let bestMatch = \"UNKNOWN\"; let highestConfidence = 0; const matchedKeywords = []; for (const [intent, pattern] of Object.entries(intentPatterns)) {let matches = 0; for (const word of messageWords) {if (pattern.keywords.includes(word)) matches++;} const confidence = pattern.keywords.length > 0 ? matches / pattern.keywords.length : 0; if (confidence > 0) {const foundKeywords = messageWords.filter(word => pattern.keywords.includes(word)); matchedKeywords.push(...foundKeywords);} if (confidence > highestConfidence) {highestConfidence = confidence; bestMatch = intent;}} return {intent: bestMatch, confidence: Math.min(highestConfidence, 1.0), matched_keywords: [...new Set(matchedKeywords)], message: message, sessionId: json.sessionId, studentId: json.studentId, password: json.password, studentDatabase: json.studentDatabase, scholarships: json.scholarships, exams: json.exams, channel: json.channel, timestamp: json.timestamp};"
+      },
+      "name": "Keyword Matcher",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [850, 100]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "value1": "{{ json.confidence }}",
+              "condition": ">=",
+              "value2": 0.5
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "name": "Confidence Gate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1050, 100]
+    },
+    {
+      "parameters": {
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer {{ $env.GROQ_API_KEY }}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "llama-3.3-70b-versatile",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Classify query into: ADMISSIONS, ACADEMIC, FINANCE, CAMPUS, IT_SUPPORT, SCHOLARSHIPS, EXAM_SCHEDULE, LIBRARY, TRANSCRIPT, HEALTH_SERVICES, or UNKNOWN. Respond with JSON only: {\"intent\": \"<INTENT>\", \"confidence\": 0.95}"
+            },
+            {
+              "role": "user",
+              "content": "{{ json.message }}"
+            }
+          ],
+          "temperature": 0,
+          "max_tokens": 200
+        }
+      },
+      "name": "Groq Fallback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1050, 250]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "const groqResponse = json.choices?.[0]?.message?.content || '{}'; let parsed; try {parsed = JSON.parse(groqResponse);} catch (e) {parsed = {intent: \"UNKNOWN\", confidence: 0.5};} return {intent: parsed.intent || \"UNKNOWN\", confidence: parsed.confidence || 0.5, matched_keywords: [], source: \"groq\", sessionId: json.sessionId, studentId: json.studentId, password: json.password, studentDatabase: json.studentDatabase, scholarships: json.scholarships, exams: json.exams, channel: json.channel, timestamp: json.timestamp};"
+      },
+      "name": "Parse Groq Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1250, 250]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "name": "Merge Classifications",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 1,
+      "position": [1350, 150]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "const studentId = json.studentId; const password = json.password; const db = json.studentDatabase; if (!studentId || studentId === \"guest\") {return {...json, authenticated: false, studentName: \"Guest\"};} const student = db[studentId]; if (student && student.password === password) {return {...json, authenticated: true, studentName: student.name, studentEmail: student.email, gpa: student.gpa, balance: student.balance, courses: student.courses, scholarship: student.scholarship};} else {return {...json, authenticated: false, error: \"Invalid credentials\", studentName: \"Unknown\"};}"
+      },
+      "name": "Authenticate Student",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1500, 150]
+    },
+    {
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "rules": [
+            {
+              "value1": "{{ json.intent }}",
+              "operation": "equals",
+              "value2": "ADMISSIONS"
+            },
+            {
+              "value1": "{{ json.intent }}",
+              "operation": "equals",
+              "value2": "ACADEMIC"
+            },
+            {
+              "value1": "{{ json.intent }}",
+              "operation": "equals",
+              "value2": "FINANCE"
+            },
+            {
+              "value1": "{{ json.intent }}",
+              "operation": "equals",
+              "value2": "CAMPUS"
+            },
+            {
+              "value1": "{{ json.intent }}",
+              "operation": "equals",
+              "value2": "IT_SUPPORT"
+            },
+            {
+              "value1": "{{ json.intent }}",
+              "operation": "equals",
+              "value2": "SCHOLARSHIPS"
+            },
+            {
+              "value1": "{{ json.intent }}",
+              "operation": "equals",
+              "value2": "EXAM_SCHEDULE"
+            },
+            {
+              "value1": "{{ json.intent }}",
+              "operation": "equals",
+              "value2": "LIBRARY"
+            },
+            {
+              "value1": "{{ json.intent }}",
+              "operation": "equals",
+              "value2": "TRANSCRIPT"
+            },
+            {
+              "value1": "{{ json.intent }}",
+              "operation": "equals",
+              "value2": "HEALTH_SERVICES"
+            }
+          ]
+        }
+      },
+      "name": "Intent Router",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [1700, 150]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "return {intent: \"ADMISSIONS\", response: \"Here are our admission programs:\", programmes: [{name: \"Bachelor of Computer Science\", gpa: 3.0, deadline: \"2025-04-30\"}], contact_email: \"admissions@university.edu\"};"
+      },
+      "name": "Admissions Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1900, 50]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "const student = json.authenticated ? {name: json.studentName, gpa: json.gpa, courses: json.courses} : null; return {intent: \"ACADEMIC\", response: student ? `Academic info for ${student.name}:` : \"Please log in\", gpa: student?.gpa || \"N/A\", courses: student?.courses || [], advisorEmail: \"advisor@university.edu\"};"
+      },
+      "name": "Academic Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1900, 120]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "const student = json.authenticated ? {name: json.studentName, balance: json.balance, scholarship: json.scholarship} : null; return {intent: \"FINANCE\", response: student ? `Financial info for ${student.name}:` : \"Please log in\", tuition: \"$12,000\", balanceOwed: student?.balance || \"N/A\", scholarship: student?.scholarship || 0, finance_email: \"finance@university.edu\"};"
+      },
+      "name": "Finance Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1900, 190]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "return {intent: \"CAMPUS\", response: \"Campus facilities:\", library: {hours: \"Mon-Fri 8am-10pm\", location: \"Building 1\", phone: \"+1-555-0123\"}, parking: \"$50/semester\", wifi: \"UniversityWiFi\"};"
+      },
+      "name": "Campus Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1900, 260]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "return {intent: \"IT_SUPPORT\", response: \"IT support services:\", ticketSystem: \"https://support.university.edu\", phone: \"+1-555-0456\", email: \"itsupport@university.edu\", hours: \"Mon-Fri 9am-5pm\"};"
+      },
+      "name": "IT_Support Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1900, 330]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "return {intent: \"SCHOLARSHIPS\", response: \"Available scholarships:\", scholarships: json.scholarships, contact: \"scholarships@university.edu\"};"
+      },
+      "name": "Scholarships Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1900, 400]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "return {intent: \"EXAM_SCHEDULE\", response: \"Exam schedule:\", exams: json.exams, contact: \"registrar@university.edu\"};"
+      },
+      "name": "Exam_Schedule Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1900, 470]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "return {intent: \"LIBRARY\", response: \"Library information:\", hours: \"Mon-Fri 8am-10pm, Sat-Sun 10am-8pm\", books: 150000, studyRooms: 20, phone: \"+1-555-0123\"};"
+      },
+      "name": "Library Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1900, 540]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "return {intent: \"TRANSCRIPT\", response: \"How to request transcript:\", process: \"Submit via student portal\", cost: \"$5 per copy\", time: \"3-5 business days\", email: \"registrar@university.edu\"};"
+      },
+      "name": "Transcript Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1900, 610]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "return {intent: \"HEALTH_SERVICES\", response: \"Health and wellness services:\", location: \"Student Center, 2nd Floor\", hours: \"Mon-Fri 8am-5pm, Emergency 24/7\", phone: \"+1-555-0456\", services: [\"General checkup\", \"Counseling\", \"Emergency care\"]};"
+      },
+      "name": "Health_Services Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1900, 680]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "return {intent: \"UNKNOWN\", response: \"I did not understand. Try asking about: admissions, academic, finance, campus, IT support, scholarships, exams, library, transcripts, or health services\", support_email: \"support@university.edu\", support_phone: \"+1-555-0789\"};"
+      },
+      "name": "Unknown Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1900, 750]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "name": "Merge_Handlers",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 1,
+      "position": [2100, 400]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonData": "const data = json; return {success: true, sessionId: data.sessionId, authenticated: data.authenticated, studentName: data.studentName, intent: data.intent, response: data.response, details: data, timestamp: new Date().toISOString()};"
+      },
+      "name": "Response Builder",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [2250, 400]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "statusCode": 200,
+        "responseBody": "{{ $json }}"
+      },
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [2400, 400]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{"node": "Load_Student_Database", "type": "main", "index": 0}]]
+    },
+    "Load_Student_Database": {
+      "main": [[{"node": "Check Auth", "type": "main", "index": 0}]]
+    },
+    "Check Auth": {
+      "main": [
+        [{"node": "Session Storage", "type": "main", "index": 0}],
+        [{"node": "Auth Failure Response", "type": "main", "index": 0}]
+      ]
+    },
+    "Session Storage": {
+      "main": [[{"node": "Keyword Matcher", "type": "main", "index": 0}]]
+    },
+    "Keyword Matcher": {
+      "main": [[{"node": "Confidence Gate", "type": "main", "index": 0}]]
+    },
+    "Confidence Gate": {
+      "main": [
+        [{"node": "Authenticate Student", "type": "main", "index": 0}],
+        [{"node": "Groq Fallback", "type": "main", "index": 0}]
+      ]
+    },
+    "Groq Fallback": {
+      "main": [[{"node": "Parse Groq Response", "type": "main", "index": 0}]]
+    },
+    "Parse Groq Response": {
+      "main": [[{"node": "Merge Classifications", "type": "main", "index": 1}]]
+    },
+    "Merge Classifications": {
+      "main": [[{"node": "Authenticate Student", "type": "main", "index": 0}]]
+    },
+    "Authenticate Student": {
+      "main": [[{"node": "Intent Router", "type": "main", "index": 0}]]
+    },
+    "Intent Router": {
+      "main": [
+        [{"node": "Admissions Handler", "type": "main", "index": 0}],
+        [{"node": "Academic Handler", "type": "main", "index": 0}],
+        [{"node": "Finance Handler", "type": "main", "index": 0}],
+        [{"node": "Campus Handler", "type": "main", "index": 0}],
+        [{"node": "IT_Support Handler", "type": "main", "index": 0}],
+        [{"node": "Scholarships Handler", "type": "main", "index": 0}],
+        [{"node": "Exam_Schedule Handler", "type": "main", "index": 0}],
+        [{"node": "Library Handler", "type": "main", "index": 0}],
+        [{"node": "Transcript Handler", "type": "main", "index": 0}],
+        [{"node": "Health_Services Handler", "type": "main", "index": 0}],
+        [{"node": "Unknown Handler", "type": "main", "index": 0}]
+      ]
+    },
+    "Admissions Handler": {
+      "main": [[{"node": "Merge_Handlers", "type": "main", "index": 0}]]
+    },
+    "Academic Handler": {
+      "main": [[{"node": "Merge_Handlers", "type": "main", "index": 1}]]
+    },
+    "Finance Handler": {
+      "main": [[{"node": "Merge_Handlers", "type": "main", "index": 2}]]
+    },
+    "Campus Handler": {
+      "main": [[{"node": "Merge_Handlers", "type": "main", "index": 3}]]
+    },
+    "IT_Support Handler": {
+      "main": [[{"node": "Merge_Handlers", "type": "main", "index": 4}]]
+    },
+    "Scholarships Handler": {
+      "main": [[{"node": "Merge_Handlers", "type": "main", "index": 5}]]
+    },
+    "Exam_Schedule Handler": {
+      "main": [[{"node": "Merge_Handlers", "type": "main", "index": 6}]]
+    },
+    "Library Handler": {
+      "main": [[{"node": "Merge_Handlers", "type": "main", "index": 7}]]
+    },
+    "Transcript Handler": {
+      "main": [[{"node": "Merge_Handlers", "type": "main", "index": 8}]]
+    },
+    "Health_Services Handler": {
+      "main": [[{"node": "Merge_Handlers", "type": "main", "index": 9}]]
+    },
+    "Unknown Handler": {
+      "main": [[{"node": "Merge_Handlers", "type": "main", "index": 10}]]
+    },
+    "Merge_Handlers": {
+      "main": [[{"node": "Response Builder", "type": "main", "index": 0}]]
+    },
+    "Response Builder": {
+      "main": [[{"node": "Respond", "type": "main", "index": 0}]]
+    }
+  },
+  "active": true,
+  "settings": {}
+}

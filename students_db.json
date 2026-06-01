@@ -1,0 +1,61 @@
+{
+  "students": [
+    {
+      "studentId": "STU001",
+      "name": "John Doe",
+      "email": "john@university.edu",
+      "password": "pass123",
+      "gpa": 3.75,
+      "enrollmentDate": "2023-08-15",
+      "courses": [
+        "CS101 - Intro to Programming",
+        "MATH201 - Calculus II",
+        "ENG105 - English Composition"
+      ],
+      "balance": 0,
+      "scholarship": 5000,
+      "scholarshipType": "Merit",
+      "nextExam": "CS101 Final",
+      "examDate": "2025-06-15",
+      "examVenue": "Building A, Room 101"
+    },
+    {
+      "studentId": "STU002",
+      "name": "Sarah Smith",
+      "email": "sarah@university.edu",
+      "password": "pass456",
+      "gpa": 3.50,
+      "enrollmentDate": "2023-09-01",
+      "courses": [
+        "CS102 - Data Structures",
+        "MATH202 - Linear Algebra",
+        "PHY101 - Physics I"
+      ],
+      "balance": 3500,
+      "scholarship": 2500,
+      "scholarshipType": "Need-based",
+      "nextExam": "MATH202 Midterm",
+      "examDate": "2025-05-20",
+      "examVenue": "Building B, Room 205"
+    },
+    {
+      "studentId": "STU003",
+      "name": "Ahmed Hassan",
+      "email": "ahmed@university.edu",
+      "password": "pass789",
+      "gpa": 3.90,
+      "enrollmentDate": "2022-08-20",
+      "courses": [
+        "CS101 - Intro to Programming",
+        "CS102 - Data Structures",
+        "MATH301 - Advanced Calculus"
+      ],
+      "balance": 1200,
+      "scholarship": 8000,
+      "scholarshipType": "Merit + International",
+      "nextExam": "MATH301 Final",
+      "examDate": "2025-06-22",
+      "examVenue": "Building C, Room 301"
+    }
+  ]
+}
