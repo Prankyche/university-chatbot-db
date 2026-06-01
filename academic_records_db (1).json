@@ -1,0 +1,183 @@
+{
+  "academic_records": [
+    {
+      "student_id": "STU001",
+      "academic_year": "2025-2026",
+      "semester": "Spring 2026",
+      "courses": [
+        {
+          "course_id": "CS301",
+          "course_name": "Advanced Algorithms",
+          "instructor": "Dr. Rajesh Kumar",
+          "credits": 4,
+          "grade": "A",
+          "grade_points": 4.0,
+          "status": "In Progress"
+        },
+        {
+          "course_id": "CS302",
+          "course_name": "Database Management Systems",
+          "instructor": "Prof. Sneha Gupta",
+          "credits": 3,
+          "grade": "A-",
+          "grade_points": 3.7,
+          "status": "In Progress"
+        },
+        {
+          "course_id": "CS303",
+          "course_name": "Web Development",
+          "instructor": "Mr. Vikram Singh",
+          "credits": 3,
+          "grade": "B+",
+          "grade_points": 3.3,
+          "status": "In Progress"
+        }
+      ],
+      "current_gpa": 3.67,
+      "cumulative_gpa": 3.72,
+      "total_credits_completed": 87,
+      "total_credits_required": 120,
+      "academic_standing": "Good Standing"
+    },
+    {
+      "student_id": "STU002",
+      "academic_year": "2024-2025",
+      "semester": "Spring 2025",
+      "courses": [
+        {
+          "course_id": "DS501",
+          "course_name": "Machine Learning",
+          "instructor": "Dr. Anand Verma",
+          "credits": 4,
+          "grade": "A+",
+          "grade_points": 4.0,
+          "status": "Completed"
+        },
+        {
+          "course_id": "DS502",
+          "course_name": "Statistical Methods",
+          "instructor": "Prof. Nandini Iyer",
+          "credits": 3,
+          "grade": "A",
+          "grade_points": 4.0,
+          "status": "Completed"
+        },
+        {
+          "course_id": "DS503",
+          "course_name": "Big Data Analytics",
+          "instructor": "Dr. Ashok Menon",
+          "credits": 4,
+          "grade": "A",
+          "grade_points": 4.0,
+          "status": "In Progress"
+        }
+      ],
+      "current_gpa": 4.0,
+      "cumulative_gpa": 3.95,
+      "total_credits_completed": 24,
+      "total_credits_required": 36,
+      "academic_standing": "Excellent Standing"
+    }
+  ],
+  "exam_schedules": [
+    {
+      "student_id": "STU001",
+      "exam_id": "EXAM001",
+      "course_id": "CS301",
+      "course_name": "Advanced Algorithms",
+      "exam_date": "2026-05-15",
+      "exam_time": "09:00 AM",
+      "exam_duration_minutes": 120,
+      "venue": "Building A, Room 101",
+      "exam_type": "Final Examination",
+      "status": "Scheduled"
+    },
+    {
+      "student_id": "STU001",
+      "exam_id": "EXAM002",
+      "course_id": "CS302",
+      "course_name": "Database Management Systems",
+      "exam_date": "2026-05-16",
+      "exam_time": "02:00 PM",
+      "exam_duration_minutes": 120,
+      "venue": "Building B, Room 205",
+      "exam_type": "Final Examination",
+      "status": "Scheduled"
+    },
+    {
+      "student_id": "STU001",
+      "exam_id": "EXAM003",
+      "course_id": "CS303",
+      "course_name": "Web Development",
+      "exam_date": "2026-05-17",
+      "exam_time": "09:00 AM",
+      "exam_duration_minutes": 180,
+      "venue": "Building C, Room 301",
+      "exam_type": "Project Submission + Viva",
+      "status": "Scheduled"
+    }
+  ],
+  "course_registration": [
+    {
+      "student_id": "STU001",
+      "programme": "Bachelor of Science - Computer Science",
+      "available_courses": [
+        {
+          "course_id": "CS401",
+          "course_name": "Cloud Computing",
+          "credits": 4,
+          "prerequisite": "CS301",
+          "seats_available": 15,
+          "add_deadline": "2026-06-15",
+          "drop_deadline": "2026-07-30"
+        },
+        {
+          "course_id": "CS402",
+          "course_name": "Cybersecurity Fundamentals",
+          "credits": 3,
+          "prerequisite": "CS101",
+          "seats_available": 22,
+          "add_deadline": "2026-06-15",
+          "drop_deadline": "2026-07-30"
+        }
+      ],
+      "registration_window_opens": "2026-04-01",
+      "registration_window_closes": "2026-06-15",
+      "current_status": "Open"
+    }
+  ],
+  "academic_calendar": [
+    {
+      "event": "Spring Semester Begins",
+      "date": "2026-01-15",
+      "description": "First day of Spring 2026 semester classes"
+    },
+    {
+      "event": "Mid-Semester Break",
+      "date_start": "2026-03-01",
+      "date_end": "2026-03-07",
+      "description": "One week recess"
+    },
+    {
+      "event": "Course Add/Drop Deadline",
+      "date": "2026-02-01",
+      "description": "Last day to add or drop courses without penalty"
+    },
+    {
+      "event": "Exam Period",
+      "date_start": "2026-05-15",
+      "date_end": "2026-06-15",
+      "description": "Final examinations"
+    },
+    {
+      "event": "Grade Submission Deadline",
+      "date": "2026-07-01",
+      "description": "All grades must be submitted by faculty"
+    },
+    {
+      "event": "Summer Semester Begins",
+      "date": "2026-06-01",
+      "description": "Summer session starts"
+    }
+  ]
+}

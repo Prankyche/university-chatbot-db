@@ -1,0 +1,195 @@
+{
+  "it_support": {
+    "common_issues": [
+      {
+        "issue_id": "IT001",
+        "issue_name": "Wi-Fi Access Not Working",
+        "steps_to_resolve": [
+          "Open Settings > Wi-Fi",
+          "Forget the network 'UniversityWifi'",
+          "Search for 'UniversityWifi' again",
+          "Enter credentials: username@university.edu and password",
+          "If still not working, contact IT Support at helpdesk@university.edu"
+        ],
+        "contact_support": "helpdesk@university.edu",
+        "support_phone": "+91-44-1234-5682"
+      },
+      {
+        "issue_id": "IT002",
+        "issue_name": "Password Reset",
+        "steps_to_resolve": [
+          "Visit https://identity.university.edu/reset",
+          "Enter your university email address",
+          "Click 'Send Reset Link'",
+          "Check your email for the reset link",
+          "Create a new password (min 8 chars, 1 uppercase, 1 number, 1 special char)",
+          "Log in with new password"
+        ],
+        "contact_support": "helpdesk@university.edu",
+        "support_phone": "+91-44-1234-5682"
+      },
+      {
+        "issue_id": "IT003",
+        "issue_name": "VPN Setup",
+        "steps_to_resolve": [
+          "Download Cisco AnyConnect from https://software.university.edu",
+          "Install the application",
+          "Open AnyConnect and enter: vpn.university.edu",
+          "Use your university credentials",
+          "Click 'Connect'",
+          "Once connected, you can access campus resources remotely"
+        ],
+        "contact_support": "helpdesk@university.edu",
+        "support_phone": "+91-44-1234-5682"
+      },
+      {
+        "issue_id": "IT004",
+        "issue_name": "Learning Management System (LMS) Login Issues",
+        "steps_to_resolve": [
+          "Visit https://lms.university.edu",
+          "Click 'Forgot Password'",
+          "Follow password reset process",
+          "Ensure you're using your university email (not alternate email)",
+          "Clear browser cache if having persistent issues",
+          "Try different browser (Chrome, Firefox, Safari)"
+        ],
+        "contact_support": "lms-support@university.edu",
+        "support_phone": "+91-44-1234-5683"
+      },
+      {
+        "issue_id": "IT005",
+        "issue_name": "Email Access Not Working",
+        "steps_to_resolve": [
+          "Visit https://webmail.university.edu",
+          "Verify you're using correct email format: firstname.lastname@university.edu",
+          "Check CAPS LOCK is off",
+          "Reset password if needed",
+          "For Outlook: Configure with IMAP settings (imap.university.edu, Port 993)",
+          "Contact helpdesk for additional assistance"
+        ],
+        "contact_support": "email-support@university.edu",
+        "support_phone": "+91-44-1234-5682"
+      }
+    ],
+    "software_licenses": [
+      {
+        "software_name": "Microsoft 365",
+        "what_included": "Word, Excel, PowerPoint, OneNote, Outlook, OneDrive (1TB)",
+        "access_method": "Login at https://office365.university.edu with university credentials",
+        "installation_limit": "Up to 5 devices per student",
+        "availability": "Free for all enrolled students"
+      },
+      {
+        "software_name": "Adobe Creative Cloud",
+        "what_included": "Photoshop, Illustrator, InDesign, Premiere Pro",
+        "access_method": "Download from Software Center or visit https://adobe.university.edu",
+        "installation_limit": "1 device at a time (can deactivate and install on another)",
+        "availability": "Free for students in Design, Media, Engineering programmes"
+      },
+      {
+        "software_name": "MATLAB",
+        "what_included": "Full MATLAB Suite with Simulink",
+        "access_method": "Download from https://matlab.university.edu",
+        "installation_limit": "1 concurrent license",
+        "availability": "Free for Engineering and Science students during semester"
+      },
+      {
+        "software_name": "Stata",
+        "what_included": "Statistical analysis software",
+        "access_method": "Download from Software Center or request from helpdesk",
+        "installation_limit": "1 device",
+        "availability": "Free for postgraduate research students"
+      }
+    ],
+    "helpdesk_contact": {
+      "email": "helpdesk@university.edu",
+      "phone": "+91-44-1234-5682",
+      "operating_hours": "Monday-Friday: 9 AM - 5 PM",
+      "response_time": "Within 24 hours",
+      "ticket_system": "https://helpdesk.university.edu/tickets"
+    }
+  },
+  "library_services": {
+    "catalog_search": {
+      "url": "https://library.university.edu/catalog",
+      "how_to_search": "Enter title, author, ISBN, or keywords",
+      "access": "Open to all students and staff"
+    },
+    "borrowing_policy": {
+      "borrowing_limit": 20,
+      "borrow_duration_undergraduate": "3 weeks",
+      "borrow_duration_postgraduate": "4 weeks",
+      "renewal": "Can renew up to 2 times if no holds",
+      "late_fine": "INR 5 per day per item",
+      "max_fine_per_item": 500
+    },
+    "database_access": [
+      {
+        "database_name": "IEEE Xplore",
+        "subject_area": "Engineering & Computer Science",
+        "access_method": "Via library portal using university credentials"
+      },
+      {
+        "database_name": "JSTOR",
+        "subject_area": "Humanities & Social Sciences",
+        "access_method": "Via library portal using university credentials"
+      },
+      {
+        "database_name": "ProQuest Dissertations & Theses",
+        "subject_area": "Academic Dissertations",
+        "access_method": "Via library portal, full access for postgraduates"
+      },
+      {
+        "database_name": "ACS Publications",
+        "subject_area": "Chemistry & Materials Science",
+        "access_method": "Via library portal"
+      }
+    ],
+    "study_facilities": {
+      "group_study_rooms": {
+        "quantity": 20,
+        "capacity_per_room": 6,
+        "booking_system": "Online via library portal",
+        "hourly_rate": "Free for students"
+      },
+      "individual_study_booths": {
+        "quantity": 50,
+        "availability": "First-come, first-served"
+      },
+      "computer_lab": {
+        "computers": 100,
+        "software_available": ["MS Office", "MATLAB", "R", "Python IDE", "Adobe Suite"],
+        "operating_hours": "Same as library"
+      },
+      "printing_services": {
+        "color_per_page": "INR 5",
+        "bw_per_page": "INR 1",
+        "binding_services": "Available at service desk"
+      }
+    },
+    "research_support": {
+      "research_librarian_consultation": {
+        "availability": "By appointment",
+        "contact": "research@library.university.edu",
+        "topics_covered": ["Literature Review", "Database Selection", "Citation Management", "Research Methods"]
+      },
+      "citation_tools": [
+        {
+          "tool_name": "EndNote",
+          "access": "Free for all students",
+          "download": "https://library.university.edu/endnote"
+        },
+        {
+          "tool_name": "Mendeley",
+          "access": "Free basic version",
+          "download": "https://www.mendeley.com"
+        },
+        {
+          "tool_name": "Zotero",
+          "access": "Free open-source",
+          "download": "https://www.zotero.org"
+        }
+      ]
+    }
+  }
+}

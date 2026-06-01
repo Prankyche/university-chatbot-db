@@ -1,0 +1,77 @@
+{
+  "students": [
+    {
+      "student_id": "STU001",
+      "username": "john.smith",
+      "password_hash": "hashed_password_123",
+      "email": "john.smith@university.edu",
+      "first_name": "John",
+      "last_name": "Smith",
+      "full_name": "John Smith",
+      "programme": "Bachelor of Science - Computer Science",
+      "academic_level": "Undergraduate",
+      "enrolment_status": "Active",
+      "enrolment_date": "2022-09-01",
+      "expected_graduation": "2026-05-30",
+      "nationality": "Indian",
+      "phone": "+91-9876543210",
+      "address": "123 Main Street, Chennai, TN 600001"
+    },
+    {
+      "student_id": "STU002",
+      "username": "priya.patel",
+      "password_hash": "hashed_password_456",
+      "email": "priya.patel@university.edu",
+      "first_name": "Priya",
+      "last_name": "Patel",
+      "full_name": "Priya Patel",
+      "programme": "Master of Science - Data Science",
+      "academic_level": "Postgraduate",
+      "enrolment_status": "Active",
+      "enrolment_date": "2024-08-15",
+      "expected_graduation": "2026-05-30",
+      "nationality": "Indian",
+      "phone": "+91-8765432109",
+      "address": "456 Oak Avenue, Bangalore, KA 560001"
+    },
+    {
+      "student_id": "STU003",
+      "username": "guest.user",
+      "password_hash": null,
+      "email": "inquiry@university.edu",
+      "first_name": "Prospective",
+      "last_name": "Student",
+      "full_name": "Prospective Student",
+      "programme": null,
+      "academic_level": null,
+      "enrolment_status": "Prospect",
+      "enrolment_date": null,
+      "expected_graduation": null,
+      "nationality": null,
+      "phone": null,
+      "address": null
+    }
+  ],
+  "user_classes": [
+    {
+      "class_id": "UC001",
+      "class_name": "Current Student",
+      "permissions": ["view_grades", "view_timetable", "view_fees", "view_courses", "register_courses", "request_transcript"]
+    },
+    {
+      "class_id": "UC002",
+      "class_name": "Prospective Student",
+      "permissions": ["view_admissions", "view_scholarships", "view_programmes", "apply_online"]
+    },
+    {
+      "class_id": "UC003",
+      "class_name": "Faculty/Staff",
+      "permissions": ["view_policies", "room_booking", "it_support", "payroll_queries", "hr_policies"]
+    },
+    {
+      "class_id": "UC004",
+      "class_name": "Guest",
+      "permissions": ["view_general_info", "campus_directions", "contact_info"]
+    }
+  ]
+}

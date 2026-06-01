@@ -1,0 +1,184 @@
+{
+  "campus_facilities": [
+    {
+      "facility_id": "FAC001",
+      "facility_name": "Central Library",
+      "location": "Building A, Ground Floor",
+      "address": "Main Campus, Near Admin Block",
+      "contact_phone": "+91-44-1234-5678",
+      "contact_email": "library@university.edu",
+      "operating_hours": {
+        "monday_friday": "08:00 AM - 10:00 PM",
+        "saturday": "09:00 AM - 6:00 PM",
+        "sunday": "10:00 AM - 6:00 PM"
+      },
+      "services": [
+        "Book Lending",
+        "Reference Services",
+        "Computer Lab",
+        "Study Rooms",
+        "Printing Services"
+      ],
+      "resources": {
+        "total_books": 150000,
+        "journals": 500,
+        "databases": 25,
+        "computers": 100
+      },
+      "booking_system": "Online via library portal"
+    },
+    {
+      "facility_id": "FAC002",
+      "facility_name": "Student Health Center",
+      "location": "Building C, First Floor",
+      "address": "Medical Campus, Near Gymnasium",
+      "contact_phone": "+91-44-1234-5679",
+      "contact_email": "health@university.edu",
+      "operating_hours": {
+        "monday_friday": "08:00 AM - 5:00 PM",
+        "saturday": "10:00 AM - 2:00 PM",
+        "sunday": "Closed"
+      },
+      "services": [
+        "General Medical Consultation",
+        "Dental Care",
+        "Mental Health Counseling",
+        "Emergency Care",
+        "Immunization"
+      ],
+      "doctors_available": 5,
+      "booking_system": "Walk-in or online appointment system"
+    },
+    {
+      "facility_id": "FAC003",
+      "facility_name": "Sports Complex",
+      "location": "East Campus",
+      "address": "Sports Fields, Near Hostel Block",
+      "contact_phone": "+91-44-1234-5680",
+      "contact_email": "sports@university.edu",
+      "operating_hours": {
+        "monday_friday": "07:00 AM - 10:00 PM",
+        "saturday": "08:00 AM - 10:00 PM",
+        "sunday": "08:00 AM - 8:00 PM"
+      },
+      "facilities_available": [
+        "Basketball Court",
+        "Tennis Court",
+        "Swimming Pool",
+        "Gym",
+        "Football Field",
+        "Badminton Court"
+      ],
+      "membership_fee": 5000,
+      "membership_validity": "Per Semester",
+      "booking_system": "Online via sports portal"
+    },
+    {
+      "facility_id": "FAC004",
+      "facility_name": "University Cafeteria",
+      "location": "Building B, Ground & First Floor",
+      "address": "Central Campus",
+      "contact_phone": "+91-44-1234-5681",
+      "contact_email": "cafeteria@university.edu",
+      "operating_hours": {
+        "monday_friday": "07:00 AM - 9:00 PM",
+        "saturday": "09:00 AM - 8:00 PM",
+        "sunday": "10:00 AM - 8:00 PM"
+      },
+      "meal_options": [
+        "Vegetarian Meals",
+        "Non-Vegetarian Meals",
+        "Vegan Options",
+        "Snacks",
+        "Beverages"
+      ],
+      "average_meal_cost": "INR 100-300",
+      "payment_methods": ["Cash", "Card", "Digital Wallet"],
+      "seating_capacity": 500
+    }
+  ],
+  "campus_directions": [
+    {
+      "from_location": "Main Gate",
+      "to_location": "Library",
+      "distance_meters": 200,
+      "walking_time_minutes": 3,
+      "directions": "Enter through main gate, go straight on Main Avenue, turn right at Admin Block, Library is on left"
+    },
+    {
+      "from_location": "Library",
+      "to_location": "Sports Complex",
+      "distance_meters": 500,
+      "walking_time_minutes": 8,
+      "directions": "Exit library, continue on Main Avenue, turn left at junction, Sports Complex is ahead on right"
+    }
+  ],
+  "campus_map": {
+    "url": "https://university.edu/campus-map",
+    "format": "Interactive PDF + Mobile App",
+    "buildings": [
+      {
+        "building_id": "BLDG_A",
+        "building_name": "Academic Block A",
+        "floors": 5,
+        "departments": ["Computer Science", "Engineering"],
+        "rooms": 120
+      },
+      {
+        "building_id": "BLDG_B",
+        "building_name": "Administrative Building",
+        "floors": 3,
+        "departments": ["Admissions", "Finance", "HR"],
+        "rooms": 60
+      },
+      {
+        "building_id": "BLDG_C",
+        "building_name": "Science & Health Block",
+        "floors": 4,
+        "departments": ["Medical Services", "Chemistry Lab", "Physics Lab"],
+        "rooms": 80
+      }
+    ]
+  },
+  "parking_information": {
+    "lot_a": {
+      "location": "North Campus",
+      "capacity": 200,
+      "fee_per_day": 50,
+      "fee_per_month": 1000,
+      "reservation_system": "Online via parking portal"
+    },
+    "lot_b": {
+      "location": "East Campus",
+      "capacity": 150,
+      "fee_per_day": 50,
+      "fee_per_month": 1000,
+      "reservation_system": "Online via parking portal"
+    }
+  },
+  "public_transport": {
+    "bus_routes": [
+      {
+        "route_number": "10A",
+        "from_stop": "Main Gate",
+        "to_stop": "Central Bus Station",
+        "frequency_minutes": 15,
+        "fare": 20
+      },
+      {
+        "route_number": "25B",
+        "from_stop": "Main Gate",
+        "to_stop": "Railway Station",
+        "frequency_minutes": 20,
+        "fare": 30
+      }
+    ],
+    "university_shuttle": {
+      "from_location": "Main Campus",
+      "to_location": "Hostel Complex",
+      "frequency_minutes": 30,
+      "operating_hours": "06:00 AM - 11:00 PM",
+      "cost": "Free for students"
+    }
+  }
+}

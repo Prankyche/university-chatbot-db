@@ -1,0 +1,172 @@
+{
+  "programmes": [
+    {
+      "programme_id": "PROG001",
+      "programme_name": "Bachelor of Science - Computer Science",
+      "level": "Undergraduate",
+      "duration_years": 4,
+      "total_credits": 120,
+      "tuition_fee_annual": "INR 150,000",
+      "admission_requirements": {
+        "academic_qualifications": "12th pass with minimum 60% aggregate",
+        "entrance_exam": "University entrance exam or JEE Main score",
+        "documents_required": [
+          "10th and 12th mark sheets",
+          "Entrance exam score card",
+          "Character certificate",
+          "Address proof",
+          "Passport (for international students)"
+        ],
+        "english_proficiency": "English as medium of instruction in 12th (or TOEFL/IELTS for international)"
+      },
+      "application_deadline": "2026-06-30",
+      "intake_capacity": 120,
+      "specializations": [
+        "Artificial Intelligence",
+        "Cybersecurity",
+        "Cloud Computing"
+      ],
+      "career_prospects": "Software Engineer, Data Analyst, Systems Architect, IT Consultant"
+    },
+    {
+      "programme_id": "PROG002",
+      "programme_name": "Master of Science - Data Science",
+      "level": "Postgraduate",
+      "duration_years": 2,
+      "total_credits": 36,
+      "tuition_fee_annual": "INR 200,000",
+      "admission_requirements": {
+        "academic_qualifications": "Bachelor's degree in any discipline with minimum 55% aggregate",
+        "entrance_exam": "University admission test (quantitative + verbal)",
+        "documents_required": [
+          "Bachelor's degree certificate and transcript",
+          "Admission test score",
+          "Statement of purpose (500 words)",
+          "2 Letters of recommendation",
+          "CV/Resume",
+          "Passport (for international students)"
+        ],
+        "english_proficiency": "IELTS 6.0 or TOEFL 80+ for international students"
+      },
+      "application_deadline": "2026-05-31",
+      "intake_capacity": 80,
+      "specializations": [
+        "Machine Learning",
+        "Big Data Analytics",
+        "Business Intelligence"
+      ],
+      "career_prospects": "Data Scientist, ML Engineer, Analytics Consultant, Business Analyst"
+    },
+    {
+      "programme_id": "PROG003",
+      "programme_name": "Bachelor of Arts - Liberal Arts",
+      "level": "Undergraduate",
+      "duration_years": 4,
+      "total_credits": 120,
+      "tuition_fee_annual": "INR 120,000",
+      "admission_requirements": {
+        "academic_qualifications": "12th pass with minimum 55% aggregate",
+        "entrance_exam": "University entrance exam",
+        "documents_required": [
+          "10th and 12th mark sheets",
+          "Character certificate",
+          "Address proof"
+        ],
+        "english_proficiency": "English medium in 12th"
+      },
+      "application_deadline": "2026-07-31",
+      "intake_capacity": 100,
+      "specializations": [
+        "Economics",
+        "Political Science",
+        "History"
+      ],
+      "career_prospects": "Civil Service, Journalist, Educator, Policy Analyst"
+    }
+  ],
+  "application_process": {
+    "step_1_registration": {
+      "description": "Create online account at university portal",
+      "documents": "Email address, phone number",
+      "duration": "5 minutes"
+    },
+    "step_2_fill_application": {
+      "description": "Complete application form with personal, academic, and programme details",
+      "documents": "As per programme requirements",
+      "duration": "30 minutes"
+    },
+    "step_3_upload_documents": {
+      "description": "Scan and upload all required documents",
+      "document_format": "PDF format, max 5MB per file",
+      "duration": "15 minutes"
+    },
+    "step_4_pay_fee": {
+      "description": "Pay application fee (non-refundable)",
+      "fee_amount": "INR 500",
+      "payment_methods": ["Credit Card", "Debit Card", "Net Banking", "NEFT"]
+    },
+    "step_5_submit": {
+      "description": "Submit application for review",
+      "confirmation": "Confirmation email with application reference number"
+    },
+    "step_6_entrance_exam": {
+      "description": "Appear for entrance exam (if applicable)",
+      "exam_date": "Notified after application submission",
+      "duration": "2-3 hours"
+    },
+    "step_7_merit_list": {
+      "description": "University publishes merit list",
+      "timeline": "30 days after exam"
+    },
+    "step_8_admission_offer": {
+      "description": "Selected candidates receive admission offer",
+      "acceptance_deadline": "Within 7 days of offer"
+    }
+  },
+  "scholarships_admissions": [
+    {
+      "scholarship_id": "ADM_SCHO001",
+      "scholarship_name": "New Admit Merit Scholarship",
+      "award_amount": 50000,
+      "currency": "INR",
+      "eligibility": {
+        "academic_merit": "Score >90 percentile in entrance exam",
+        "academic_level": ["Undergraduate", "Postgraduate"],
+        "selection_criteria": "Merit-based, no application required"
+      },
+      "award_type": "Fee Waiver + Cash Award",
+      "validity": "Year 1 only (renewable based on GPA 3.5+)"
+    },
+    {
+      "scholarship_id": "ADM_SCHO002",
+      "scholarship_name": "First Generation Learner Scholarship",
+      "award_amount": 75000,
+      "currency": "INR",
+      "eligibility": {
+        "academic_merit": "Score >75 percentile in entrance exam",
+        "criteria": "Parents/guardians did not attend college",
+        "financial_need": "Annual family income below INR 5,00,000"
+      },
+      "application_requirement": "Income certificate and affidavit",
+      "validity": "Throughout programme duration"
+    }
+  ],
+  "campus_tour": {
+    "virtual_tour_url": "https://university.edu/virtual-tour-3d",
+    "availability": "24/7 on demand",
+    "locations_covered": [
+      "Academic blocks",
+      "Library",
+      "Sports facilities",
+      "Cafeteria",
+      "Hostel",
+      "Health center"
+    ]
+  },
+  "contact_admissions": {
+    "email": "admissions@university.edu",
+    "phone": "+91-44-1234-5684",
+    "operating_hours": "Monday-Friday: 10 AM - 5 PM; Saturday: 10 AM - 2 PM",
+    "address": "Admissions Office, Building B, First Floor, University Campus"
+  }
+}

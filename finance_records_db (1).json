@@ -1,0 +1,162 @@
+{
+  "finance_records": [
+    {
+      "student_id": "STU001",
+      "academic_year": "2025-2026",
+      "programme": "Bachelor of Science - Computer Science",
+      "total_tuition_fee": 150000,
+      "currency": "INR",
+      "payment_installments": [
+        {
+          "installment_num": 1,
+          "amount": 50000,
+          "due_date": "2026-01-15",
+          "paid_date": "2026-01-10",
+          "status": "Paid"
+        },
+        {
+          "installment_num": 2,
+          "amount": 50000,
+          "due_date": "2026-04-15",
+          "paid_date": null,
+          "status": "Pending"
+        },
+        {
+          "installment_num": 3,
+          "amount": 50000,
+          "due_date": "2026-07-15",
+          "paid_date": null,
+          "status": "Not Yet Due"
+        }
+      ],
+      "current_balance": 100000,
+      "outstanding_dues": 50000,
+      "days_overdue": 47,
+      "late_payment_penalty": 2500,
+      "payment_methods": ["Bank Transfer", "Credit Card", "Debit Card", "Cheque"]
+    },
+    {
+      "student_id": "STU002",
+      "academic_year": "2024-2025",
+      "programme": "Master of Science - Data Science",
+      "total_tuition_fee": 200000,
+      "currency": "INR",
+      "payment_installments": [
+        {
+          "installment_num": 1,
+          "amount": 100000,
+          "due_date": "2024-08-15",
+          "paid_date": "2024-08-12",
+          "status": "Paid"
+        },
+        {
+          "installment_num": 2,
+          "amount": 100000,
+          "due_date": "2025-01-15",
+          "paid_date": "2025-01-13",
+          "status": "Paid"
+        }
+      ],
+      "current_balance": 0,
+      "outstanding_dues": 0,
+      "days_overdue": 0,
+      "late_payment_penalty": 0,
+      "payment_methods": ["Bank Transfer", "Credit Card", "Debit Card", "Cheque"]
+    }
+  ],
+  "fee_breakdowns": [
+    {
+      "programme": "Bachelor of Science - Computer Science",
+      "academic_year": "2025-2026",
+      "fees": {
+        "tuition_fee": 120000,
+        "registration_fee": 5000,
+        "library_fee": 3000,
+        "student_activity_fee": 2000,
+        "technology_fee": 10000,
+        "examination_fee": 5000,
+        "miscellaneous_fee": 5000
+      },
+      "total_fee": 150000,
+      "currency": "INR",
+      "payment_schedule": "3 installments (Jan, Apr, Jul)",
+      "refund_policy": "100% refund if withdrawal within 7 days of enrollment; 50% refund within 30 days"
+    },
+    {
+      "programme": "Master of Science - Data Science",
+      "academic_year": "2024-2025",
+      "fees": {
+        "tuition_fee": 170000,
+        "registration_fee": 5000,
+        "library_fee": 5000,
+        "student_activity_fee": 2000,
+        "technology_fee": 12000,
+        "examination_fee": 3000,
+        "miscellaneous_fee": 3000
+      },
+      "total_fee": 200000,
+      "currency": "INR",
+      "payment_schedule": "2 installments (Aug, Jan)",
+      "refund_policy": "100% refund if withdrawal within 7 days of enrollment; 50% refund within 30 days"
+    }
+  ],
+  "scholarships": [
+    {
+      "scholarship_id": "SCHO001",
+      "scholarship_name": "Merit Excellence Scholarship",
+      "award_amount": 50000,
+      "currency": "INR",
+      "eligibility": {
+        "minimum_gpa": 3.5,
+        "academic_level": ["Undergraduate", "Postgraduate"],
+        "nationality": "All",
+        "required_documents": ["Transcript", "Statement of Purpose", "2 References"]
+      },
+      "application_deadline": "2026-03-31",
+      "award_period": "Annual",
+      "status": "Open"
+    },
+    {
+      "scholarship_id": "SCHO002",
+      "scholarship_name": "Financial Need Scholarship",
+      "award_amount": 100000,
+      "currency": "INR",
+      "eligibility": {
+        "minimum_gpa": 2.5,
+        "academic_level": ["Undergraduate"],
+        "nationality": "Indian",
+        "required_documents": ["Income Certificate", "Bank Statements", "Family Details"]
+      },
+      "application_deadline": "2026-04-30",
+      "award_period": "Annual",
+      "status": "Open"
+    },
+    {
+      "scholarship_id": "SCHO003",
+      "scholarship_name": "International Excellence Award",
+      "award_amount": 75000,
+      "currency": "INR",
+      "eligibility": {
+        "minimum_gpa": 3.7,
+        "academic_level": ["Postgraduate"],
+        "nationality": "Non-Indian",
+        "required_documents": ["Transcript", "TOEFL/IELTS", "Research Proposal"]
+      },
+      "application_deadline": "2026-02-28",
+      "award_period": "Semester",
+      "status": "Open"
+    }
+  ],
+  "payment_history": [
+    {
+      "student_id": "STU001",
+      "transaction_id": "TXN001",
+      "amount": 50000,
+      "payment_date": "2026-01-10",
+      "payment_method": "Bank Transfer",
+      "reference_number": "REF20260110001",
+      "status": "Completed",
+      "installment": 1
+    }
+  ]
+}
